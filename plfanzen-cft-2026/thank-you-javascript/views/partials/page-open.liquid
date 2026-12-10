@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1de63">
+  <meta name="description" content="Thank you JavaScript - {{ title }}">
+  <title>TY JS - {{ title }}</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="site">
+  <header class="site-header">
+    <a href="/" class="site-logo"><img class="site-logo__img" src="/logo.png" width="1052" height="1051" alt=""></a>
+    <nav class="site-nav">
+      <ul class="site-nav__list">
+        <li><a href="/">Home</a></li>
+        {% if user and user.is_admin %}
+        <li><a href="/debug-template">Debug template</a></li>
+        {% endif %}
+        {% if user %}
+        <li><span class="site-nav__user">{{ user.username }} ({% if user.is_admin %}Administrator{% else %}Standard{% endif %})</span></li>
+        <li><a href="/logout">Log out</a></li>
+        {% else %}
+        <li><a href="/register">Register</a></li>
+        <li><a href="/login">Login</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="site-main">
+    <h1 class="page-title">{{ title }}</h1>

@@ -1,0 +1,24 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "8000:80"
+
+  bot:
+    build: ./bot
+    ports:
+      - "55555:55555"
+    depends_on:
+      - web
+    environment:
+      FLAG: "x3c{my_L1V3_Pr34Ct10N_T0_Th1S_:O}"
+      WEB_URL: http://web
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - all
+    cap_add:
+      - CAP_SETGID
+      - CAP_SETUID
+    tmpfs:
+      - /tmp:mode=1733,exec

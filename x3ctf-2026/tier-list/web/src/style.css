@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #111;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  max-width: 1000px;
+  margin: 0 auto 16px;
+  color: #fff;
+  font-size: 32px;
+}
+
+#table {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.gridjs-head,
+.gridjs-footer,
+.gridjs-thead,
+.gridjs-temp {
+  display: none;
+}
+
+.gridjs-wrapper {
+  border: 2px solid #000;
+}
+
+.gridjs-table {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.gridjs-td {
+  height: 110px;
+  padding: 20px;
+  border: 0;
+  border-bottom: 2px solid #000;
+  background: #222;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gridjs-tr:last-child .gridjs-td {
+  border-bottom: 0;
+}
+
+.gridjs-td:first-child {
+  width: 110px;
+  padding: 10px;
+  border-right: 2px solid #000;
+  color: #111;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.tier-item {
+  display: inline-block;
+  margin: 5px 10px 5px 0;
+  padding: 9px 12px;
+  font-family: "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 20px;
+  rotate: random(-5deg, 5deg);
+  translate: 0 random(-20px, 20px);
+}
+
+.gridjs-tr:nth-child(8n + 1) .gridjs-td:first-child { background: #ff7f7f; }
+.gridjs-tr:nth-child(8n + 2) .gridjs-td:first-child { background: #ffbf7f; }
+.gridjs-tr:nth-child(8n + 3) .gridjs-td:first-child { background: #ffdf7f; }
+.gridjs-tr:nth-child(8n + 4) .gridjs-td:first-child { background: #ffff7f; }
+.gridjs-tr:nth-child(8n + 5) .gridjs-td:first-child { background: #bfff7f; }
+.gridjs-tr:nth-child(8n + 6) .gridjs-td:first-child { background: #7fff7f; }
+.gridjs-tr:nth-child(8n + 7) .gridjs-td:first-child { background: #7fffff; }
+.gridjs-tr:nth-child(8n) .gridjs-td:first-child { background: #7fbfff; }
+
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+  }
+
+  .gridjs-td {
+    height: 80px;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .gridjs-td:first-child {
+    width: 72px;
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,5 @@
+services:
+  office:
+    build: .
+    ports:
+      - "1337:8000"

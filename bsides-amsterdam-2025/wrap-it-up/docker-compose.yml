@@ -1,0 +1,7 @@
+services:
+  wrap-it-up:
+    build: .
+    ports:
+      - "1337:1337"
+    environment:
+      FLAG: "FLAG{4Lph4Num3R1C_Sh3Llc0D3_Us1Ng_Un1C0D3_T0_0V3Rfl0W}"

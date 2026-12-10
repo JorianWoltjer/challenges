@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      FLAG: "plfanzen{w1th_4n_4rr4y_0f_3xpl01ts_1_pr0m1s3_y0u_w1ll_l1k3_th1s_s0rt_0f_th1ng}"

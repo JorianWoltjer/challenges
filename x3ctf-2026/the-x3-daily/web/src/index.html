@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The x3 Daily</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&amp;family=Libre+Franklin:wght@400;700&amp;family=Manufacturing+Consent&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700;6..72,800&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/query-string-parser@1.0.0/index.js"></script>
+</head>
+
+<body>
+  <main>
+    <div class="issue-line">
+      <span>Serving the World Wide Web</span>
+      <span>Vol. 2, No. 404</span>
+      <span>Established 1970</span>
+    </div>
+
+    <header>
+      <span class="edition-label">Client-Side Web Edition</span>
+      <h1>The x3 Daily</h1>
+      <p>All the news compiled without errors</p>
+    </header>
+
+    <article class="lead">
+      <p class="lead-note">Front-end exclusive</p>
+      <h2>New JavaScript Framework Claims to Fix <em>Every</em> Issue With Existing Frameworks</h2>
+      <p class="story-deck">"All 927 exiting frameworks are immediately deprecated", says the creator. Critics are
+        unconvinced and start work on a 929th.</p>
+      <p class="story-byline"><strong>By Gabriel-Paul Thompson</strong> &bullet; Browser Bureau</p>
+    </article>
+
+    <section class="briefs">
+      <article class="brief">
+        <span class="brief-label">Web</span>
+        <h3>CSS Officially Declared a Systems Programming Language</h3>
+      </article>
+      <article class="brief">
+        <span class="brief-label">Security</span>
+        <h3>Nuclear Launch Code "123456" Found in <code>.env.old.final2</code></h3>
+      </article>
+      <article class="brief">
+        <span class="brief-label">Performance</span>
+        <h3>Developer Scores World-Record 98 on Lighthouse</h3>
+      </article>
+    </section>
+
+    <section class="ads-section">
+      <h2 class="section-label" id="ads-title">Advertisements</h2>
+      <div class="ads-grid">
+        <div class="ad-slot">
+          <div x-ad="1"></div>
+        </div>
+        <div class="ad-slot">
+          <div x-ad="2"></div>
+        </div>
+        <div class="ad-slot">
+          <div x-ad="3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="noticeboard">
+      <h2 id="noticeboard-title">Community Noticeboard</h2>
+      <div id="reader-content"></div>
+    </section>
+
+    <p class="footer-note">Best viewed with developer tools.</p>
+  </main>
+
+  <script>
+    /* Configure the ad server */
+    const AD_SERVER = location.origin;
+    /* Find where to place user content */
+    const div = document.querySelector("#reader-content");
+
+    /* Parse query fields from the hash */
+    const html = fromQuery(location.hash.slice(1))?.html ?? "";
+    /* Insert sanitized HTML using Sanitizer API */
+    div.setHTML(html, new Sanitizer("default"));
+
+    /* Walk ad placeholders and replace each with an iframe */
+    document.body.querySelectorAll("div[x-ad]").forEach(async element => {
+      /* Read the ad path from a custom attribute */
+      const id = element.getAttribute("x-ad");
+
+      /* Fetch remote HTML and render it in an iframe */
+      const iframe = document.createElement("iframe");
+
+      const text = await fetch(AD_SERVER.concat("/ads/", id, ".html"), {
+        /* Only allow same-origin requests */
+        mode: "same-origin"
+      }).then(r => r.text());
+      const blob = URL.createObjectURL(new Blob([text], { type: "text/html; charset=utf-8" }));
+
+      iframe.src = blob;
+      /* Only allow scripts, not same-origin access */
+      iframe.sandbox = "allow-scripts";
+
+      /* Replace placeholder in the DOM */
+      element.replaceWith(iframe);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLAG: "CTF{c0Nt3Nt_Typ3S_4R3_Such_4_M3Ss}"

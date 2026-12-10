@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&amp;family=Space+Mono:wght@700&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #ffd43f;
+      color: #17265b;
+      font-family: "Barlow Condensed", sans-serif;
+    }
+
+    main {
+      display: grid;
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: 9%;
+      height: 100%;
+      padding: 8%;
+    }
+
+    .offer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 14% 24%;
+      align-items: stretch;
+      align-self: center;
+      gap: 3%;
+    }
+
+    .offer>* {
+      min-width: 0;
+    }
+
+    h1 {
+      align-self: center;
+      margin: 0;
+      color: #e83c36;
+      font-size: min(11vw, 55px);
+      font-style: italic;
+      font-weight: 900;
+      line-height: .83;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    .chevrons {
+      width: 100%;
+      height: 100%;
+      color: #e83c36;
+      overflow: visible;
+      transform: translateX(-10%);
+    }
+
+    .go {
+      display: grid;
+      place-items: center;
+      background: #e83c36;
+      color: #fff;
+      font-size: min(9vw, 42px);
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(5px, 1.5vw, 9px);
+    }
+
+    .option {
+      display: grid;
+      aspect-ratio: 1;
+      place-content: center;
+      background: #fff4c2;
+      border: 1px solid #17265b;
+      border-radius: 50%;
+      font-family: "Space Mono", monospace;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .option strong {
+      font-size: clamp(14px, 4vw, 20px);
+    }
+
+    .option small {
+      margin-top: 2px;
+      font-size: clamp(10px, 2.8vw, 14px);
+    }
+
+    .option.selected {
+      background: #17265b;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="offer">
+      <h1><span>Download</span><span>More RAM</span></h1>
+      <svg class="chevrons" viewBox="0 0 60 80" preserveAspectRatio="none">
+        <path d="M2 3 L22 40 L2 77 M20 3 L40 40 L20 77 M38 3 L58 40 L38 77" fill="none" stroke="currentColor"
+          stroke-width="5" stroke-linejoin="miter" />
+      </svg>
+      <span class="go">GO</span>
+    </div>
+    <div class="options">
+      <span class="option"><strong>8</strong><small>GB</small></span>
+      <span class="option"><strong>16</strong><small>GB</small></span>
+      <span class="option"><strong>32</strong><small>GB</small></span>
+      <span class="option"><strong>64</strong><small>GB</small></span>
+      <span class="option selected"><strong>128</strong><small>GB</small></span>
+    </div>
+  </main>
+</body>
+
+</html>

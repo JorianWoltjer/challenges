@@ -1,0 +1,7 @@
+services:
+  hacker-fileserver:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      FLAG: "FLAG{4Ll_S0Rt3D_0Ut}"

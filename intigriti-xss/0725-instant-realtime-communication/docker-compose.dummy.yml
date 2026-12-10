@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      # Used for bot
+      FLAG: CTF{f4k3_fl4g_f0r_t3st1ng}
+      # Only on remote there is a captcha, not part of the challenge (https://cloud.google.com/recaptcha/docs/create-key-website#create-key)
+      # RECAPTCHA_SITE_KEY: ...
+      # RECAPTCHA_SECRET_KEY: ...

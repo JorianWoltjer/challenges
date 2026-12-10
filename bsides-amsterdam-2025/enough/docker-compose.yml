@@ -1,0 +1,7 @@
+services:
+  enough:
+    build: .
+    ports:
+      - "1337:1337"
+    environment:
+      FLAG: "FLAG{h4Lf-Th3-X0R-4Nd-Z3R0-T1M3S-Th3-S3Cur1Ty}"

@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      # Used for bot
+      FLAG: "CTF{st4Ck1Ng_T4Bl3S_'t1Ll_1T_C0M3S_Cr4Sh1Ng_D0Wn,_S0Ck3T10_1S_Such_4_Gr34T_G4Dg3T!}"
+      # https://cloud.google.com/recaptcha/docs/create-key-website#create-key
+      RECAPTCHA_SITE_KEY: 6Lcg9jsrAAAAAGmmIF77tSqpqqBLPrFHomnMV6OB
+      RECAPTCHA_SECRET_KEY: 6Lcg9jsrAAAAACvFubQSg-9wo98F1Nqus7Tolnkp

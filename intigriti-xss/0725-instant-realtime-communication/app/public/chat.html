@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRC</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/purify.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <table>
+        <tr>
+          <td class="header" colspan="2">Instant Realtime Communication</td>
+        </tr>
+        <tr>
+          <td class="sidebar">
+            <h3>Users 👥</h3>
+            <ul id="user-list" class="user-list"></ul>
+            <a href="/login" id="leave-chat" class="btn">Leave Channel</a>
+            <a href="/bot" id="invite-bot" class="btn blue">Invite Bot</a>
+          </td>
+          <td>
+            <div id="chat-messages" class="chat-area"></div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <form action="#" id="message-form" class="input-area">
+              <input type="text" name="message" placeholder="Type your message..." autocomplete="off" autofocus />
+              <button type="submit" class="send-btn">Send</button>
+            </form>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <script src="/chat.js"></script>
+  </body>
+</html>

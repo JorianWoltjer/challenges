@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #101b25;
+      color: #ecf4ef;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    main {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100%;
+      padding: 8%;
+      text-align: center;
+    }
+
+    .brand,
+    .footer {
+      color: #74e0b9;
+      font: 700 clamp(10px, 3vw, 15px)/1 "IBM Plex Mono", monospace;
+    }
+
+    h1 {
+      align-self: center;
+      justify-self: center;
+      max-width: 100%;
+      margin: 0;
+      font-size: clamp(36px, 11vw, 55px);
+      line-height: .88;
+      letter-spacing: -.06em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      padding-top: 4%;
+      border-top: 1px solid #38564f;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <span class="brand">/dev/null PRO</span>
+    <h1>Unlimited. Storage.</h1>
+    <span class="footer">Recovery not guaranteed</span>
+  </main>
+</body>
+
+</html>

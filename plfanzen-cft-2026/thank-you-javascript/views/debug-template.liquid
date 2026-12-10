@@ -1,0 +1,12 @@
+{% render 'partials/page-open', title: 'Debug template', user: user %}
+<div class="panel stack">
+  <p class="panel__note"><strong>Admin-only:</strong> Debug template syntax by viewing the results here.</p>
+  <form method="post" action="/debug-template" class="form-stack">
+    <fieldset>
+      <legend><label for="body">Template source</label></legend>
+      <p><textarea id="body" name="template" rows="12" cols="70" required spellcheck="false" placeholder='{% raw %}{{ "de" | append: "bug" }}{% endraw %}'></textarea></p>
+      <p><button type="submit">Render</button></p>
+    </fieldset>
+  </form>
+</div>
+{% render 'partials/page-close' %}

@@ -1,0 +1,7 @@
+services:
+  proof-of-work:
+    build: .
+    ports:
+      - "1337:1337"
+    environment:
+      FLAG: "FLAG{1_R344444444Ly_H0P3_Y0U_D1Dn't_F1Nd_Th1S_Y0Urs3Lf._Btw,_B1Tc01N_1S_L1Ttl3_3Nd14N?!?}"

@@ -1,0 +1,84 @@
+html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: linear-gradient(to bottom right,#ff00cc,#cc00ff,#6600ff,#0033ff,#00ccff,#00ffcc,#00ff00,#ccff00,#ffff00,#ff9900,#ff0000);
+    margin-left: 3rem;
+    margin-top: 2rem;
+}
+
+h1 {
+    font-family: 'Comic Sans MS', cursive;
+    margin: 0;
+    font-size: 72px;
+    font-style: italic;
+    color: black;
+}
+
+img {
+    width: 15rem;
+    position: absolute;
+    bottom: 5rem;
+    right: 5rem;
+}
+
+form {
+    margin-top: 2rem;
+
+    input {
+        display: block;
+        background-color: transparent;
+        border: none;
+
+        font-size: 2em;
+        font-family: Impact;
+        color: #24c0fd;
+        -webkit-text-stroke: 0.02em #0000aa;
+        text-shadow: 0.13em -0.13em 0px #0000aa;
+        letter-spacing: -0.05em;
+        outline: none;
+
+        &::placeholder {
+            color: #248bb3;
+        }
+    }
+
+    textarea {
+        display: block;
+        font-family: monospace;
+        background-color: black;
+        padding: 0.3rem;
+        color: lime;
+        outline: none;
+
+        &::placeholder {
+            color: #009100;
+        }
+    }
+
+    button {
+        margin-top: 1rem;
+        background: silver;
+        border: none;
+        border-radius: 0;
+        box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+        box-sizing: border-box;
+        color: transparent;
+        min-height: 23px;
+        min-width: 75px;
+        padding: 0 12px;
+        text-shadow: 0 0 #222;
+
+        &:not(:disabled):active {
+            box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+            text-shadow: 1px 1px #000000;
+        }
+
+        &:focus {
+            outline: 1px dotted #000000;
+            outline-offset: -4px;
+        }
+    }
+}

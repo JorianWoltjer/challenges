@@ -1,0 +1,7 @@
+{% render 'partials/page-open', title: 'Login', user: user %}
+  <form method="post" action="/login" class="panel form-stack">
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Password <input type="password" name="password" required></label></p>
+    <p><button type="submit">Sign in</button></p>
+  </form>
+{% render 'partials/page-close' %}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <title>Editor</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <header class="header">
+          <div class="title">
+            <h1>Editor</h1>
+          </div>
+        </header>
+
+        <section class="panel">
+          <div class="editor">
+            <label for="content" class="label-muted">Content</label>
+            <textarea id="content">{{content}}</textarea>
+            <div class="controls">
+              <div class="label-input-stack">
+                <label for="content_type" class="label-small">Content type</label>
+                <input type="text" id="content_type" value="{{content_type}}" aria-label="Content-Type" />
+              </div>
+              <button id="save">Preview</button>
+            </div>
+          </div>
+
+          <aside class="preview">
+            <label class="label-muted">Preview</label>
+            <iframe id="view" sandbox=""></iframe>
+            <span id="status"></span>
+          </aside>
+        </section>
+      </div>
+    </div>
+    <details class="bot-form">
+      <summary>Bot</summary>
+      <form action="/bot" method="post">
+        <input type="text" name="url" placeholder="URL" />
+        <button type="submit">Visit</button>
+      </form>
+    </details>
+
+    <script>
+      const view = document.getElementById("view");
+      const status = document.getElementById("status");
+      const save = document.getElementById("save");
+
+      async function loadIframe() {
+        const start = performance.now();
+        status.textContent = "Loading...";
+        view.src = "/view";
+        view.addEventListener(
+          "load",
+          () => {
+            const end = performance.now();
+            const time = ((end - start) / 1000).toFixed(2);
+            status.textContent = `Loaded in ${time}s.`;
+          },
+          { once: true }
+        );
+      }
+
+      view.addEventListener("error", () => (status.textContent = "Error loading content!"));
+
+      save.addEventListener("click", async () => {
+        try {
+          save.disabled = true;
+          const contentType = document.getElementById("content_type").value || "text/plain";
+          const content = document.getElementById("content").value || "";
+
+          view.src = "about:blank";
+          status.textContent = "Saving...";
+
+          const res = await fetch("/save", {
+            method: "POST",
+            headers: { "Content-Type": contentType },
+            body: content,
+          });
+          loadIframe();
+        } finally {
+          save.disabled = false;
+        }
+      });
+
+      // initial load
+      loadIframe();
+    </script>
+  </body>
+</html>

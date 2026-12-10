@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRC - Invite Bot</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://www.google.com/recaptcha/enterprise.js?render=KEY_ID"></script>
+  </head>
+  <body>
+    <div class="container">
+      <table>
+        <tr>
+          <td class="header">Instant Realtime Communication</td>
+        </tr>
+        <tr>
+          <td>
+            <form action="/bot" method="POST" id="invite-form" class="center-form">
+              <h2 id="title">Invite Bot 🤖</h2>
+              <input type="text" name="channel" placeholder="channel (UUID)" pattern="[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" required autofocus />
+              <button class="g-recaptcha" id="button" data-sitekey="KEY_ID" data-callback="recaptchaSubmit" data-action="submit">Invite</button>
+            </form>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <script src="/bot.js"></script>
+  </body>
+</html>

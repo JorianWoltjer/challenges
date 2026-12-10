@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tier List</title>
+  <link href="/style.css" rel="stylesheet" />
+  <script src="https://unpkg.com/gridjs@6.2.0/dist/gridjs.umd.js"
+    integrity="sha256-90AvNHcVVoxz8GF4Ht2Ofc7uzdfiUDwooQErfMvBJQk=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <h1 id="title">Tier list</h1>
+  <div id="table"></div>
+
+  <script>
+    const data = JSON.parse(new URLSearchParams(location.search).get("data"));
+    if (!data) {
+      location.search = new URLSearchParams({
+        data: JSON.stringify({
+          title: "CTF Category",
+          rows: [
+            { rank: "S", items: ["Web Exploitation"] },
+            { rank: "A", items: ["Cryptography", "Binary Exploitation", "Boot2Root"] },
+            { rank: "B", items: ["Miscellaneous", "Game Hacking"] },
+            { rank: "C", items: ["Forensics", "OSINT"] },
+            { rank: "D", items: ["Reverse Engineering", "Mobile", "Blockchain"] },
+            { rank: "F", items: ["Steganography"] }
+          ]
+        })
+      }).toString();
+    } else {
+      const title = `"${data.title}" Tier list`;
+      document.getElementById("title").textContent = title;
+      document.title = title;
+
+      const rows = data.rows.map(({ rank, items }) => [
+        rank,
+        items.map((item) => gridjs.h("span", { className: "tier-item" }, item))
+      ]);
+      const grid = new gridjs.Grid({
+        columns: [{ name: "Rank", width: "110px" }, "Items"],
+        data: rows,
+      });
+
+      grid.render(document.getElementById("table"));
+    }
+  </script>
+</body>
+
+</html>

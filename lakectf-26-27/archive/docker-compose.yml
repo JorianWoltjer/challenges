@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLAG: "EPFL{w31Rd_Pr0Mpt_B3C0M3S_P4Th_T0_Wg3Trc_Th4T_Fl4G}"

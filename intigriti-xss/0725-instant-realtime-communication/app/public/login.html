@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRC - Login</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <table>
+        <tr>
+          <td class="header">Instant Realtime Communication</td>
+        </tr>
+        <tr>
+          <td>
+            <form class="center-form" id="login-form" action="#">
+              <h2 id="title">Join or Create a Channel</h2>
+              <input type="text" name="username" placeholder="Enter your username" autocomplete="off" required autofocus />
+              <button type="submit" id="button">Continue</button>
+            </form>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class="bottom-right">
+      <a href="/irc.zip" download="">
+        <strong>🔒 100% secure</strong>. Don't believe us?<br />
+        <i>Review the source code!</i>
+        <span class="muted-right">irc.zip</span>
+      </a>
+    </div>
+
+    <script src="/login.js"></script>
+  </body>
+</html>

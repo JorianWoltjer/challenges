@@ -1,0 +1,8 @@
+{% render 'partials/page-open', title: 'Register', user: user %}
+  <form method="post" action="/register" class="panel form-stack">
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Username <input type="text" name="username" pattern="[a-zA-Z0-9]+" autocomplete="username" required></label></p>
+    <p><label>Password <input type="password" name="password" required></label></p>
+    <p><button type="submit">Create account</button></p>
+  </form>
+{% render 'partials/page-close' %}

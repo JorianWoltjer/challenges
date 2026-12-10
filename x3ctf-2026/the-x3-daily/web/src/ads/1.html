@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #dbeccc;
+      color: #143c2a;
+      font-family: "Manrope", sans-serif;
+    }
+
+    main {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100%;
+      padding: 8%;
+    }
+
+    .brand,
+    .footer {
+      font-size: clamp(10px, 3vw, 15px);
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .listing {
+      align-self: center;
+    }
+
+    .listing span {
+      font-size: clamp(11px, 3.3vw, 16px);
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 1% 0 0;
+      font-size: clamp(40px, 12vw, 60px);
+      line-height: .9;
+      letter-spacing: -.07em;
+    }
+
+    .footer {
+      padding-top: 4%;
+      border-top: 1px solid #76a688;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <span class="brand">NET/ESTATE</span>
+    <div class="listing"><span>IPv4 property for sale</span>
+      <h1>127.0.0.1</h1>
+    </div>
+    <span class="footer">View listing -&gt;</span>
+  </main>
+</body>
+
+</html>

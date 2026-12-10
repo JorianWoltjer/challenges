@@ -1,0 +1,15 @@
+{% render 'partials/page-open', title: 'Home', user: user %}
+  {% if user %}
+  <section class="panel stack">
+    <form method="post" action="/update-password" class="form-stack">
+      <fieldset>
+        <legend class="panel__legend">Update your password</legend>
+        <p><label>Current password <input type="password" name="old_password" required autocomplete="current-password"></label></p>
+        <p><label>New password <input type="password" name="new_password" required autocomplete="new-password"></label></p>
+        <p><button type="submit">Update password</button></p>
+      </fieldset>
+    </form>
+  </section>
+  {% endif %}
+  <p class="lede">This website is a homage to the beauty of a language that is <em>JavaScript</em>.</p>
+{% render 'partials/page-close' %}
