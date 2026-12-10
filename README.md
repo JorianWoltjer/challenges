@@ -29,22 +29,22 @@ https://ctftime.org/event/3450
 
 ---
 
-#### [LakeCTF Quals 26-27](lakectf-26-27)
+#### [LakeCTF Quals 2026](lakectf-quals-2026)
 
 https://ctftime.org/event/3474
 
 * <details>
-  <summary><a href="lakectf-26-27/sagejs">Web - sagejs</a>: 5 solves</summary>
+  <summary><a href="lakectf-quals-2026/sagejs">Web - sagejs</a>: 5 solves</summary>
 
   client-side, DOM clobbering, XSS, sanitizer bypass, payload golf
   </details>
 * <details>
-  <summary><a href="lakectf-26-27/something">Web - something</a>: 9 solves</summary>
+  <summary><a href="lakectf-quals-2026/something">Web - something</a>: 9 solves</summary>
 
   client-side, CSP bypass, JSONP, Same-Origin Method Execution
   </details>
 * <details>
-  <summary><a href="lakectf-26-27/archive">Misc - archive</a>: 5 solves</summary>
+  <summary><a href="lakectf-quals-2026/archive">Misc - archive</a>: 5 solves</summary>
 
   server-side, wget option injection, arbitrary file write, askpass RCE
   </details>
