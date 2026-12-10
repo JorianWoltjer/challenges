@@ -207,12 +207,28 @@ https://www.intigriti.com/researchers/hackademy/xss-challenges
 
   DOM clobbering, node flattening, Mutation XSS, DOMPurify bypass, Socket.IO CSP bypass
   </details>
-  * Community writeup: [skitty](https://skitty.xyz/blog/intigriti-0725/)
+  <ul>
+    <li>
+      Community writeups:
+      <a href="https://skitty.xyz/blog/intigriti-0725/">skitty</a>,
+      <a href="https://web.archive.org/web/20250722120625/https://gist.github.com/Siss3l/ea32bb2ac94ea603d0818f2b958449dc">cybersecu</a>
+    </li>
+  </ul>
+
 * <details>
   <summary><a href="intigriti-xss/1224-fireplace-generator">December 2024: Fireplace Generator</a>: 15 solves</summary>
 
   CodeIgniter 3, caching format, Mutation XSS, filter bypass
   </details>
-  * Community writeups: [gg0h](https://gg0h.github.io/2024/12/18/Intigriti-1224-Challenge/), [darorck](https://darorck.com/blog/intigriti-1224-challenge-by-jorian/), [s3bsrt](https://gist.github.com/sebastianosrt/8d9ac79a988af47cbbabcaad2f36327f), [siss3l](https://gist.github.com/Siss3l/a2b8de456cc9fbd9fefa4536b69aed69), [sudi](https://sudistark.github.io/2024/12/19/Intigriti-XSS-Challenge-Dec-2024-Solution.html)
+  <ul>
+    <li>
+      Community writeups:
+      <a href="https://gg0h.github.io/2024/12/18/Intigriti-1224-Challenge/">gg0h</a>,
+      <a href="https://darorck.com/blog/intigriti-1224-challenge-by-jorian/">darorck</a>,
+      <a href="https://gist.github.com/sebastianosrt/8d9ac79a988af47cbbabcaad2f36327f">s3bsrt</a>,
+      <a href="https://gist.github.com/Siss3l/a2b8de456cc9fbd9fefa4536b69aed69">siss3l</a>,
+      <a href="https://sudistark.github.io/2024/12/19/Intigriti-XSS-Challenge-Dec-2024-Solution.html">sudi</a>
+    </li>
+  </ul>
 
 ---
